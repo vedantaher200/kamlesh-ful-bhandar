@@ -301,8 +301,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-              gap: '1rem'
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
+              gap: '0.85rem'
             }}
           >
             {[
@@ -354,8 +354,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-              gap: '1.5rem'
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
+              gap: '1.25rem'
             }}
           >
             {[
@@ -432,8 +432,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '1.25rem',
               marginBottom: '2.5rem'
             }}
           >
@@ -492,7 +492,7 @@ export default function Home() {
                       </p>
                     )}
 
-                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                       <span style={{ fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '0.95rem' }}>
                         {displayPrice}
                       </span>
@@ -600,8 +600,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '1.25rem',
               marginBottom: '2rem'
             }}
           >
@@ -656,7 +656,7 @@ export default function Home() {
                       {item.floralStyle}
                     </p>
 
-                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ marginTop: 'auto', paddingTop: '0.75rem', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                       <span style={{ fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '0.92rem' }}>
                         {item.priceText || 'Price on Request'}
                       </span>
@@ -703,8 +703,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '1.25rem',
               marginBottom: '2.5rem'
             }}
           >
@@ -836,8 +836,8 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: '1.25rem',
               marginBottom: '2rem'
             }}
           >
@@ -1243,8 +1243,8 @@ export default function Home() {
           ========================================================= */}
       <section className="section-padding" style={{ background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2.5rem', alignItems: 'center' }}>
-            <div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
+            <div style={{ minWidth: 0 }}>
               <span className="section-tag">Visit Our Shop</span>
               <h2 className="section-title" style={{ textAlign: 'left', margin: '0.5rem 0 1rem' }}>
                 Kamlesh Ful Bhandar, Nashik
@@ -1280,9 +1280,10 @@ export default function Home() {
               style={{
                 background: '#f8fafc',
                 borderRadius: '16px',
-                padding: '2rem',
+                padding: 'clamp(1.25rem, 3.5vw, 2rem)',
                 border: '1px solid #e2e8f0',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
+                boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
+                minWidth: 0
               }}
             >
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.25rem', color: 'var(--color-primary-dark)', margin: '0 0 0.5rem' }}>
@@ -1325,11 +1326,11 @@ export default function Home() {
                       style={{ width: '100%', padding: '0.65rem 0.85rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
                     />
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                  <div className="form-grid-2" style={{ gap: '0.6rem', marginBottom: '0.75rem' }}>
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      style={{ width: '100%', padding: '0.65rem 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                      style={{ width: '100%', minWidth: 0, padding: '0.65rem 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
                     >
                       <option value="Car Decoration">Car Decoration</option>
                       <option value="Car & Bus Flower Garlands">Car & Bus Flower Garlands</option>
@@ -1341,7 +1342,7 @@ export default function Home() {
                       type="date"
                       value={formData.eventDate}
                       onChange={(e) => setFormData({ ...formData, eventDate: e.target.value })}
-                      style={{ width: '100%', padding: '0.65rem 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
+                      style={{ width: '100%', minWidth: 0, padding: '0.65rem 0.5rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }}
                     />
                   </div>
                   <button type="submit" className="btn btn-whatsapp" style={{ width: '100%', justifyContent: 'center', padding: '0.75rem' }}>

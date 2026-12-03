@@ -112,7 +112,7 @@ export default function ProductDetail() {
     <div style={{ paddingTop: 'calc(var(--header-height) + 2rem)', paddingBottom: '5rem', background: '#faf8f5' }}>
       <div className="container">
         {/* BREADCRUMB & BACK LINK */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.75rem', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.5rem', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
           <Link to="/products" style={{ color: 'var(--color-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
             <ArrowLeft size={15} /> All Products
           </Link>
@@ -130,13 +130,11 @@ export default function ProductDetail() {
 
         {/* MAIN PRODUCT LAYOUT */}
         <div
+          className="page-two-col"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '3rem',
             alignItems: 'start',
             background: '#ffffff',
-            padding: '2rem',
+            padding: 'clamp(1rem, 3vw, 2rem)',
             borderRadius: 'var(--radius-lg)',
             border: '1px solid var(--color-cream-border)',
             boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
@@ -144,14 +142,14 @@ export default function ProductDetail() {
           }}
         >
           {/* LEFT: IMAGE & GALLERY THUMBNAILS */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div
               style={{
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
                 border: '1px solid var(--color-cream-border)',
                 background: '#f8fafc',
-                height: '460px',
+                height: 'clamp(260px, 65vw, 460px)',
                 position: 'relative'
               }}
             >
@@ -215,7 +213,7 @@ export default function ProductDetail() {
           </div>
 
           {/* RIGHT: DETAILS & ACTIONS */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             {product.category && (
               <span
                 style={{
@@ -334,7 +332,7 @@ export default function ProductDetail() {
                 <span>Book on WhatsApp (Instant Order)</span>
               </button>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+              <div className="form-grid-2" style={{ gap: '0.75rem' }}>
                 <a href="tel:9921972936" className="btn btn-outline" style={{ width: '100%', padding: '0.85rem', fontSize: '0.9rem' }}>
                   <Phone size={17} />
                   <span>Call 9921972936</span>
@@ -348,7 +346,7 @@ export default function ProductDetail() {
             </div>
 
             {/* TRUST BADGES */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem' }}>
+            <div className="form-grid-2" style={{ gap: '0.85rem', borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.85rem', color: 'var(--color-primary-dark)' }}>
                 <Sparkles size={17} color="var(--color-gold)" />
                 <span>100% Fresh Daily Blooms</span>
@@ -378,9 +376,7 @@ export default function ProductDetail() {
             <div
               className="products-grid"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                gap: '1.25rem'
+                marginBottom: '2rem'
               }}
             >
               {relatedProducts.map((rel) => (

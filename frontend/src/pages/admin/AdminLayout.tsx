@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Flower,
@@ -14,12 +14,15 @@ import {
   Settings,
   LogOut,
   ExternalLink,
-  Car
+  Car,
+  Menu,
+  X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function AdminLayout() {
-  const { user, logout, isAuthenticated, loading } = useAuth();
+  const { logout, isAuthenticated, loading } = useAuth();
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -28,6 +31,10 @@ export default function AdminLayout() {
       navigate('/admin/login');
     }
   }, [isAuthenticated, loading, navigate]);
+
+  React.useEffect(() => {
+    setMobileSidebarOpen(false);
+  }, [location.pathname]);
 
   if (loading) {
     return (
@@ -62,8 +69,41 @@ export default function AdminLayout() {
 
   return (
     <div className="admin-layout">
+      {/* Mobile Top Bar */}
+      <header className="admin-mobile-topbar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
+          <div className="brand-icon" style={{ width: 34, height: 34 }}>
+            <Flower size={18} />
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 700, fontSize: '0.98rem', color: '#ffffff', lineHeight: 1.15 }}>
+              Kamlesh Admin
+            </div>
+            <div style={{ fontSize: '0.62rem', color: 'var(--color-gold)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Nashik Platform
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="hamburger-btn"
+          onClick={() => setMobileSidebarOpen(true)}
+          aria-label="Open admin menu"
+        >
+          <Menu size={22} />
+        </button>
+      </header>
+
+      {/* Mobile Overlay */}
+      <div
+        className={`admin-mobile-overlay ${mobileSidebarOpen ? 'open' : ''}`}
+        onClick={() => setMobileSidebarOpen(false)}
+        aria-hidden="true"
+      />
+
       {/* Sidebar */}
-      <aside className="admin-sidebar">
+      <aside className={`admin-sidebar ${mobileSidebarOpen ? 'mobile-open' : ''}`}>
         <div className="admin-sidebar-header">
           <div className="brand-icon" style={{ width: 36, height: 36 }}>
             <Flower size={20} />
@@ -72,6 +112,14 @@ export default function AdminLayout() {
             <span style={{ fontWeight: 700, fontSize: '1.05rem', color: '#ffffff' }}>Kamlesh Admin</span>
             <span style={{ fontSize: '0.65rem', color: 'var(--color-gold)' }}>Nashik Platform</span>
           </div>
+          <button
+            type="button"
+            className="admin-mobile-close-btn"
+            onClick={() => setMobileSidebarOpen(false)}
+            aria-label="Close admin menu"
+          >
+            <X size={20} />
+          </button>
         </div>
 
         <nav className="admin-sidebar-nav">
@@ -82,6 +130,7 @@ export default function AdminLayout() {
               <Link
                 key={item.path}
                 to={item.path}
+                onClick={() => setMobileSidebarOpen(false)}
                 className={`admin-nav-item ${isActive ? 'active' : ''}`}
               >
                 <Icon size={18} />

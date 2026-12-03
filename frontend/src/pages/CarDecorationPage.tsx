@@ -157,8 +157,8 @@ export default function CarDecorationPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
+              gap: '1.25rem',
               marginBottom: '3rem'
             }}
           >
@@ -232,7 +232,8 @@ export default function CarDecorationPage() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        gap: '0.75rem'
+                        flexWrap: 'wrap',
+                        gap: '0.65rem'
                       }}
                     >
                       <div>
@@ -268,13 +269,13 @@ export default function CarDecorationPage() {
           style={{
             background: 'linear-gradient(135deg, #0d3d29 0%, #15573d 100%)',
             borderRadius: '16px',
-            padding: '2rem 2.25rem',
+            padding: 'clamp(1.25rem, 3.5vw, 2.25rem)',
             color: '#ffffff',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '1.5rem'
+            gap: '1.25rem'
           }}
         >
           <div>

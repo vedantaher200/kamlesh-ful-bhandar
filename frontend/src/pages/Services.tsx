@@ -36,7 +36,7 @@ export default function Services() {
         {loading ? (
           <p style={{ textAlign: 'center', padding: '4rem 0' }}>Loading services from database...</p>
         ) : (
-          <div className="products-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+          <div className="services-grid">
             {services.map((service) => (
               <div key={service.id} className="product-card">
                 <div className="product-image-wrap" style={{ height: '240px', background: '#f1f5f9' }}>

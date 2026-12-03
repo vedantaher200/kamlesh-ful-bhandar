@@ -216,7 +216,7 @@ export default function WhatsAppBookingModal({
             )}
 
             {/* NAME & PHONE */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1rem' }}>
+            <div className="form-grid-2" style={{ gap: '0.85rem', marginBottom: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: 600, fontSize: '0.825rem', marginBottom: '0.35rem', color: 'var(--color-text-main)' }}>
                   Your Name *
@@ -285,7 +285,7 @@ export default function WhatsAppBookingModal({
                   </div>
                 </div>
               ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+                <div className="form-grid-2" style={{ gap: '0.6rem' }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-text-muted)', marginBottom: '0.2rem' }}>
                       Select Taluka
@@ -326,7 +326,7 @@ export default function WhatsAppBookingModal({
             </div>
 
             {/* EVENT DATE & REQUIREMENT (OPTIONAL) */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem', marginBottom: '1rem' }}>
+            <div className="form-grid-2" style={{ gap: '0.85rem', marginBottom: '1rem' }}>
               <div>
                 <label style={{ display: 'block', fontWeight: 600, fontSize: '0.825rem', marginBottom: '0.35rem', color: 'var(--color-text-main)' }}>
                   Event Date (Optional)
@@ -378,7 +378,7 @@ export default function WhatsAppBookingModal({
             </div>
 
             {/* BUTTONS */}
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={onClose}

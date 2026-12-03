@@ -264,7 +264,7 @@ export default function AdminGallery() {
       {loading ? (
         <p>Loading photos...</p>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.25rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))', gap: '1.25rem' }}>
           {images.map((img) => (
             <div
               key={img.id}
@@ -457,7 +457,7 @@ export default function AdminGallery() {
                 onChange={(e) => setField('title', e.target.value)}
               />
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', margin: '1rem 0' }}>
+              <div className="form-grid-2" style={{ gap: '1rem', margin: '1rem 0' }}>
                 <div>
                   <label className="form-label">Service category *</label>
                   <select
@@ -563,7 +563,7 @@ export default function AdminGallery() {
                 </small>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1.25rem' }}>
+              <div className="form-grid-2" style={{ gap: '1rem', marginBottom: '1.25rem' }}>
                 <div>
                   <label className="form-label">Pricing display</label>
                   <select

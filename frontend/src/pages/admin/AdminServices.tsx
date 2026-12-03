@@ -323,7 +323,7 @@ export default function AdminServices() {
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="form-grid-2" style={{ gap: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.3rem' }}>Service Title *</label>
                   <input type="text" required className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} />

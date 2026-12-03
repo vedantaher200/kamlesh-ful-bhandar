@@ -83,7 +83,7 @@ export default function Navbar() {
 
             <Link
               to={isAuthenticated ? "/admin/dashboard" : "/admin/login"}
-              className="btn btn-outline-white btn-sm"
+              className="btn btn-outline-white btn-sm btn-desktop"
               title="Admin Portal"
               style={{ padding: '0.45rem 0.75rem' }}
             >

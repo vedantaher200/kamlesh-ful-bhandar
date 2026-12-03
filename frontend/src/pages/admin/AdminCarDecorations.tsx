@@ -396,20 +396,20 @@ export default function AdminCarDecorations() {
           marginBottom: '1.5rem'
         }}
       >
-        <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <div>
             <span style={{ fontSize: '0.78rem', color: '#64748b', textTransform: 'uppercase' }}>Total Posts</span>
             <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-primary-dark)' }}>
               {posts.length}
             </div>
           </div>
-          <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '1.5rem' }}>
+          <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '1rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#059669', textTransform: 'uppercase' }}>Published</span>
             <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#059669' }}>
               {publishedCount}
             </div>
           </div>
-          <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '1.5rem' }}>
+          <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '1rem' }}>
             <span style={{ fontSize: '0.78rem', color: '#64748b', textTransform: 'uppercase' }}>Unpublished</span>
             <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#64748b' }}>
               {unpublishedCount}
@@ -417,7 +417,7 @@ export default function AdminCarDecorations() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ fontSize: '0.85rem', color: '#64748b' }}>Filter:</span>
           {['ALL', 'PUBLISHED', 'UNPUBLISHED'].map((st) => (
             <button
@@ -472,7 +472,7 @@ export default function AdminCarDecorations() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 275px), 1fr))',
             gap: '1.25rem'
           }}
         >
@@ -793,7 +793,7 @@ export default function AdminCarDecorations() {
               </div>
 
               {/* Price & Status Row */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+              <div className="form-grid-2" style={{ gap: '1rem', marginBottom: '1rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '0.35rem' }}>
                     Price (₹)

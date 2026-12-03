@@ -14,10 +14,10 @@ export default function Contact() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem' }}>
+        <div className="page-two-col" style={{ alignItems: 'stretch' }}>
           {/* Info Card */}
-          <div style={{ background: 'var(--color-primary-dark)', color: '#ffffff', padding: '3.5rem', borderRadius: 'var(--radius-lg)' }}>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', marginBottom: '0.5rem' }}>
+          <div className="responsive-card-pad" style={{ background: 'var(--color-primary-dark)', color: '#ffffff', borderRadius: 'var(--radius-lg)', minWidth: 0 }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', marginBottom: '0.5rem' }}>
               Kamlesh Flowers
             </h2>
             <p style={{ color: 'var(--color-gold)', marginBottom: '2.5rem', letterSpacing: '0.05em' }}>
@@ -98,13 +98,13 @@ export default function Contact() {
           </div>
 
           {/* Map Embed */}
-          <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '2px solid var(--color-cream-border)', boxShadow: 'var(--shadow-md)', minHeight: '440px' }}>
+          <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '2px solid var(--color-cream-border)', boxShadow: 'var(--shadow-md)', minHeight: '340px' }}>
             <iframe
               title="Kamlesh Ful Bhandar Nashik Location Map"
               src="https://maps.google.com/maps?q=Ganpati+Mandir+Pawan+Nagar+Nashik+Maharashtra&t=&z=15&ie=UTF8&iwloc=&output=embed"
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: '440px' }}
+              style={{ border: 0, minHeight: '340px', display: 'block' }}
               loading="lazy"
             />
           </div>

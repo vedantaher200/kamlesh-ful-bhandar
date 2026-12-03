@@ -124,22 +124,25 @@ export default function Products() {
         >
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
             {/* Search Input */}
-            <div className="search-input-wrap" style={{ flex: 2, minWidth: '220px' }}>
-              <Search size={18} color="var(--color-primary)" />
+            <div className="search-input-wrap" style={{ flex: '1 1 220px', minWidth: 0 }}>
+              <Search size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
               <input
                 type="text"
-                placeholder="Search products by name, flowers (e.g. rose, mogra, haar, car)..."
+                placeholder="Search flowers, garlands, car decor..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
+                style={{ minWidth: 0 }}
               />
             </div>
 
             {/* Availability Filter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Filter size={15} color="var(--color-text-muted)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flex: '1 1 135px', minWidth: 0 }}>
+              <Filter size={15} color="var(--color-text-muted)" style={{ flexShrink: 0 }} />
               <select
                 style={{
-                  padding: '0.65rem 0.85rem',
+                  width: '100%',
+                  minWidth: 0,
+                  padding: '0.65rem 0.75rem',
                   borderRadius: 'var(--radius-full)',
                   border: '1.5px solid var(--color-cream-border)',
                   background: 'var(--color-cream)',
@@ -157,11 +160,13 @@ export default function Products() {
             </div>
 
             {/* Sort Dropdown */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-              <ArrowUpDown size={15} color="var(--color-text-muted)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flex: '1 1 145px', minWidth: 0 }}>
+              <ArrowUpDown size={15} color="var(--color-text-muted)" style={{ flexShrink: 0 }} />
               <select
                 style={{
-                  padding: '0.65rem 0.85rem',
+                  width: '100%',
+                  minWidth: 0,
+                  padding: '0.65rem 0.75rem',
                   borderRadius: 'var(--radius-full)',
                   border: '1.5px solid var(--color-cream-border)',
                   background: 'var(--color-cream)',
@@ -249,9 +254,6 @@ export default function Products() {
             <div
               className="products-grid"
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-                gap: '1.25rem',
                 marginBottom: '3rem'
               }}
             >
@@ -392,7 +394,7 @@ export default function Products() {
                         </div>
 
                         {/* Card Action Buttons */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                        <div className="product-card-actions" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                           <button
                             onClick={() => openBookModal(prod)}
                             className="btn btn-whatsapp btn-sm"

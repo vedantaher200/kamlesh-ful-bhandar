@@ -40,17 +40,17 @@ export default function About() {
           </p>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center', marginBottom: '5rem' }}>
+        <div className="page-two-col" style={{ marginBottom: '4rem' }}>
           <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '2px solid var(--color-cream-border)', boxShadow: 'var(--shadow-lg)' }}>
             <img
               src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=80"
               alt="Kamlesh Flowers Florals"
-              style={{ width: '100%', height: '460px', objectFit: 'cover' }}
+              style={{ width: '100%', height: 'clamp(240px, 55vw, 460px)', objectFit: 'cover' }}
             />
           </div>
 
-          <div>
-            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.4rem', color: 'var(--color-primary-dark)', marginBottom: '1.25rem', lineHeight: 1.2 }}>
+          <div style={{ minWidth: 0 }}>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.7rem, 4vw, 2.4rem)', color: 'var(--color-primary-dark)', marginBottom: '1.15rem', lineHeight: 1.2 }}>
               Rooted In Tradition, Crafted With Freshness
             </h2>
 
@@ -63,7 +63,7 @@ export default function About() {
               We specialize in custom stage backdrops, traditional varmalas, car decoration, and hand bouquets with personalized customer attention.
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+            <div className="form-grid-2" style={{ gap: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>
                 <div style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(203, 162, 57, 0.15)', color: 'var(--color-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Check size={16} /></div>
                 <span>Quality Flowers</span>
@@ -85,7 +85,7 @@ export default function About() {
         </div>
 
         {/* CUSTOMER REVIEW SUBMISSION FORM */}
-        <div style={{ background: '#ffffff', padding: '3rem', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-cream-border)', maxWidth: '700px', margin: '0 auto' }}>
+        <div className="responsive-card-pad" style={{ background: '#ffffff', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-cream-border)', maxWidth: '700px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
             <span className="section-tag">Client Feedback</span>
             <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: 'var(--color-primary-dark)', margin: '0.5rem 0' }}>

@@ -101,7 +101,7 @@ export default function Bookings() {
 
         </div>
 
-        <div style={{ background: '#ffffff', borderRadius: 'var(--radius-lg)', padding: '3.5rem', border: '1px solid var(--color-cream-border)', boxShadow: 'var(--shadow-lg)' }}>
+        <div className="responsive-card-pad" style={{ background: '#ffffff', borderRadius: 'var(--radius-lg)', border: '1px solid var(--color-cream-border)', boxShadow: 'var(--shadow-lg)' }}>
           {submitted ? (
             <div style={{ textAlign: 'center', padding: '2rem 0' }}>
               <CheckCircle2 size={64} color="#25D366" style={{ margin: '0 auto 1rem' }} />
@@ -111,7 +111,7 @@ export default function Bookings() {
               <p style={{ color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '560px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
                 Your request has been recorded in our PostgreSQL database and forwarded to WhatsApp. Our decoration team will review and contact you immediately.
               </p>
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                 <a
                   href="tel:9921972936"
                   className="btn btn-outline"
@@ -142,7 +142,7 @@ export default function Bookings() {
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+              <div className="form-grid-2" style={{ gap: '1.25rem' }}>
                 <div>
                   <label style={{ display: 'block', fontWeight: 600, fontSize: '0.875rem', marginBottom: '0.4rem', color: 'var(--color-primary-dark)' }}>
                     Customer Name *
@@ -207,7 +207,7 @@ export default function Bookings() {
                 </div>
 
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '0.4rem' }}>
                     <label style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--color-primary-dark)' }}>
                       Location in Nashik District *
                     </label>
@@ -230,7 +230,7 @@ export default function Bookings() {
                       onChange={(e) => setFormData({ ...formData, eventLocation: e.target.value })}
                     />
                   ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                    <div className="form-grid-2" style={{ gap: '0.6rem' }}>
                       <select
                         className="form-control"
                         style={{ fontSize: '0.85rem' }}

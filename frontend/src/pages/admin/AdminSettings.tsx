@@ -65,9 +65,9 @@ export default function AdminSettings() {
         </div>
       )}
 
-      <div style={{ background: '#ffffff', padding: '2.5rem', borderRadius: 'var(--radius-md)', border: '1px solid #e2e8f0', maxWidth: '750px' }}>
+      <div className="responsive-card-pad" style={{ background: '#ffffff', borderRadius: 'var(--radius-md)', border: '1px solid #e2e8f0', maxWidth: '750px' }}>
         <form onSubmit={handleSubmit}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+          <div className="form-grid-2" style={{ gap: '1.25rem', marginBottom: '1.5rem' }}>
             <div style={{ gridColumn: '1 / -1' }}>
               <label style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '0.35rem' }}>
                 Business Name
