@@ -244,8 +244,9 @@ export default function Home() {
           <div className="hero-image-card">
             <div className="hero-image-wrapper">
               <img
-                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80"
-                alt="Kamlesh Ful Bhandar Real Wedding Flower Decor Nashik"
+                src="https://d8useas6wbnbf7kz.public.blob.vercel-storage.com/kamlesh-flowers-evening-floral-boutique-4L90iyCCycWdZT8qopnpSYOXT95R4P.webp"
+                alt="Kamlesh Flowers Evening Floral Boutique Nashik"
+                loading="eager"
               />
             </div>
 
